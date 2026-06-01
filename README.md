@@ -1,41 +1,40 @@
-# Monitor de Fatiga Muscular
+# Muscle Fatigue Monitor
 
-Sistema de mesura de la saturació d'oxigen muscular (SmO2) en temps real mitjançant espectroscòpia de proper infraroig (NIRS) i transmissió Bluetooth Low Energy (BLE).
+Real-time muscle oxygen saturation (SmO₂) measurement system using near-infrared spectroscopy (NIRS) and Bluetooth Low Energy (BLE) transmission.
 
-## Com funciona
+## How it works
 
-El sistema il·lumina el múscul amb LEDs RED (660 nm) i IR (850 nm) de manera alternada. Analitza la llum reflectida per calcular quanta hemoglobina està oxigenada (O2Hb) i quanta no (HHb). El resultat és la SmO2: el percentatge d'oxigen muscular en cada moment.
+The system illuminates the muscle with RED (660 nm) and IR (850 nm) LEDs alternately. It analyzes the reflected light to calculate how much hemoglobin is oxygenated (O₂Hb) and how much is deoxygenated (HHb). The result is SmO₂: the percentage of muscle oxygen at each moment.
 
-## Fitxers
+## Files
 
-- main.cpp — Punt d'entrada, inicialització i tasques FreeRTOS
-- ble.cpp / ble.h — Servidor BLE i enviament de notificacions
-- processing.cpp / processing.h — Filtratge, càlcul de SmO2 i gestió del baseline
-- interficie.py — Interfície gràfica en Python
+- main.cpp — Entry point, initialization, and FreeRTOS tasks
+- ble.cpp / ble.h — BLE server and notification sending
+- processing.cpp / processing.h — Filtering, SmO₂ calculation, and baseline management
+- interficie.py — Graphical interface in Python
 
 ## Hardware
 
-- Microcontrolador: ESP32
-- ADC: AD7172-2 via SPI a 500 SPS
-- LED RED: GPIO 25
-- LED IR: GPIO 26
-- Pin DRDY: GPIO 19
+- Microcontroller: ESP32
+- ADC: AD7172-2 via SPI at 500 SPS
+- RED LED: GPIO 25
+- IR LED: GPIO 26
+- DRDY pin: GPIO 19
 
-## Tasques FreeRTOS
+## FreeRTOS Tasks
 
-- TaskAcquisition (Core 1, prioritat 3) — Llegeix l'ADC per interrupció DRDY
-- TaskProcessing (Core 0, prioritat 2) — Calcula SmO2 cada 500 ms
-- TaskBLE (Core 0, prioritat 1) — Envia el resultat per Bluetooth
+- TaskAcquisition (Core 1, priority 3) — Reads the ADC using the DRDY interrupt
+- TaskProcessing (Core 0, priority 2) — Calculates SmO₂ every 500 ms
+- TaskBLE (Core 0, priority 1) — Sends the result via Bluetooth
 
-## Com executar
+## How to run
 
 ### Firmware
 
-1. Obre el projecte amb PlatformIO o Arduino IDE
-2. Compila i carrega a l'ESP32
-3. Obre el monitor serial a 115200 baud
+1. Open the project with PlatformIO or Arduino IDE
+2. Compile and upload it to the ESP32
+3. Open the serial monitor at 115200 baud
 
-### Interfície Python
+### Python Interface
 
-pip install bleak matplotlib
 python interficie.py
