@@ -1,0 +1,8 @@
+C:/pio_build/Entrega_Software_Laia_Colaco_Eva_Matabosch/esp32dev/libb04/NimBLE-Arduino/nimble/esp_port/esp-hci/src/na_hci_driver.c.o: \
+ .pio/libdeps/esp32dev/NimBLE-Arduino/src/nimble/esp_port/esp-hci/src/na_hci_driver.c \
+ .pio/libdeps/esp32dev/NimBLE-Arduino/src/syscfg/syscfg.h \
+ .pio/libdeps/esp32dev/NimBLE-Arduino/src/nimble/porting/nimble/include/syscfg/syscfg.h \
+ .pio/libdeps/esp32dev/NimBLE-Arduino/src/nimble/esp_port/port/include/esp_nimble_cfg.h \
+ .pio/libdeps/esp32dev/NimBLE-Arduino/src/nimconfig.h \
+ /Users/evamataboschvidal/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/dio_qspi/include/sdkconfig.h \
+ .pio/libdeps/esp32dev/NimBLE-Arduino/src/nimconfig_rename.h

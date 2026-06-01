@@ -1,0 +1,4 @@
+C:/pio_build/Entrega_Software_Laia_Colaco_Eva_Matabosch/esp32dev/FrameworkArduino/HWCDC.cpp.o: \
+ /Users/evamataboschvidal/.platformio/packages/framework-arduinoespressif32/cores/esp32/HWCDC.cpp \
+ /Users/evamataboschvidal/.platformio/packages/framework-arduinoespressif32/cores/esp32/USB.h \
+ /Users/evamataboschvidal/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/dio_qspi/include/sdkconfig.h
