@@ -12,6 +12,9 @@ The system illuminates the muscle with RED (660 nm) and IR (850 nm) LEDs alterna
 - ble.cpp / ble.h — BLE server and notification sending
 - processing.cpp / processing.h — Filtering, SmO₂ calculation, and baseline management
 - interficie.py — Graphical interface in Python
+- ProPrj_Fatiga muscular_2026-05-19.epro — Hardware PCB design project
+  - Main PCB — Main board containing the ESP32, ADC, LED drivers, voltage regulator, π filters, anti-aliasing filters, and decoupling capacitors.
+  - Optical PCB — Optical board containing the RED and IR LEDs, photodiode, and transimpedance amplifier (TIA).
 
 ## Hardware
 
@@ -21,8 +24,9 @@ The system illuminates the muscle with RED (660 nm) and IR (850 nm) LEDs alterna
 - IR LED: GPIO 26
 - DRDY pin: GPIO 19
 
-## FreeRTOS Tasks
+## Software
 
+FreeRTOS Tasks:
 - TaskAcquisition (Core 1, priority 3) — Reads the ADC using the DRDY interrupt
 - TaskProcessing (Core 0, priority 2) — Calculates SmO₂ every 500 ms
 - TaskBLE (Core 0, priority 1) — Sends the result via Bluetooth
